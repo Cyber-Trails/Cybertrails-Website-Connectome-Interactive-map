@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' cvapp:; script-src 'self' cvapp: 'unsafe-inline'; style-src 'self' cvapp: 'unsafe-inline'; img-src 'self' cvapp: data: blob:; connect-src 'self' cvapp:">
+<title>CIPHER Connectome</title>
+<base target="_top">
+<link rel="stylesheet" href="map.css?v=20261214e">
+<link rel="stylesheet" href="frame.css?v=20261220z">
+</head>
+<body>
+<canvas id="map" aria-label="CIPHER Connectome knowledge map"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header id="bar">
+  <span class="dot"></span><span class="name">CyberTrails Connectome</span>
+  <span id="mode" class="badge"></span>
+  <span id="health" class="health" hidden></span>
+  <button id="viewBtn" type="button" aria-pressed="false" title="Switch between the tree and the interactive graph (G)">Interactive Graph</button>
+  <span id="viewHint">Switch between the tree and the interactive graph<span class="kbd"> (G)</span></span>
+</header>
+<aside id="card" hidden>
+  <button id="cardClose" title="Close (Esc)">×</button>
+  <div id="cKind" class="kind"></div>
+  <h2 id="cTitle"></h2>
+  <div id="cStatus" class="status"></div>
+  <p id="cText"></p>
+  <div id="cLinks" class="links"></div>
+</aside>
+<footer id="key">
+  <div><i class="ring full"></i>verified live <i class="ring half"></i>built / held <i class="ring dot"></i>planned</div>
+  <div id="domKey"></div>
+  <div class="hint">Touch a bulb to open that part of the site · Interactive Graph: drag anything, even CIPHER · scroll or pinch to zoom · Esc closes</div>
+</footer>
+<script>window.CONNECTOME_KEEP_LIT = true;</script>
+<script src="three170.bundle.js"></script>
+<script src="map.js?v=20261220z"></script>
+<script src="home-map.js?v=20261220z"></script>
+<script src="guide.js?v=20261215a"></script>
+</body>
+</html>

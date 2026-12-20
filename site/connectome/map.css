@@ -1,0 +1,63 @@
+/* OB13: everything visual is drawn in the WebGL scene (the card's lens too); CSS only places crisp text. */
+:root { --ink: #EAF6FF; --dim: #9FB4CF; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#map.drag { cursor: grabbing; }
+.shadow, #labels .lbl, #bar, #key, #card { text-shadow: 0 0 2px #000, 0 0 6px #000, 0 0 10px rgba(0, 0, 0, 0.9); }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#labels .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+#labels .lbl.main b { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; }
+#labels .lbl.main small { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; opacity: 0.8; }
+#labels .lbl.main[style*="translate(-50%"] { text-align: center; }
+#labels .lbl.main[style*="translate(-100%"] { text-align: right; }
+#labels .lbl.item { font-size: 10.5px; }
+#bar { position: fixed; top: 12px; left: 14px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+#bar .dot { width: 8px; height: 8px; border-radius: 50%; background: #5FE1FF; box-shadow: 0 0 8px #5FE1FF; }
+#bar .name { font-weight: 600; letter-spacing: 0.06em; }
+.badge { font-size: 10px; letter-spacing: 0.14em; color: var(--dim); }
+.health { font-size: 11px; color: var(--dim); }
+#card { position: fixed; top: 48px; right: 14px; width: min(320px, 40vw); max-height: 70vh; overflow: auto; padding: 16px 18px;
+  background: transparent; border: 0; }
+#card h2 { margin: 2px 0 6px; font-size: 16px; font-weight: 600; }
+#card .kind { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+#card .status { font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+#card p { margin: 6px 0; color: #D6E7F8; }
+#card .links { font-size: 11px; color: var(--dim); }
+#cardClose { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--dim); font-size: 18px; cursor: pointer; }
+#key { position: fixed; left: 14px; bottom: 10px; font-size: 11px; color: var(--dim); pointer-events: none; }
+#key div { margin-top: 3px; }
+#key .hint { opacity: 0.8; }
+.ring { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px -1px 8px; border: 1.5px solid #9FD8FF; box-sizing: border-box; }
+.ring:first-child { margin-left: 0; }
+.ring.half { border-color: #9FD8FF #9FD8FF transparent transparent; transform: rotate(-45deg); }
+.ring.dot { border-style: dotted; }
+.sw::before { content: "●"; margin: 0 4px 0 8px; }
+.sw:first-child::before { margin-left: 0; }
+.sw { font-style: normal; }
+#card a.open { color: #9FD8FF; text-decoration: none; border-bottom: 1px solid rgba(159, 216, 255, 0.4); }
+/* OB13 F6: the view switch (tree <-> free graph) */
+#viewBtn { pointer-events: auto; margin-left: 8px; padding: 10px 22px; min-height: 42px; white-space: nowrap; font: inherit; font-size: 15px; letter-spacing: 0.08em;   /* Mildred 2026-12-14: was 11px, too small to read or tap */
+  color: var(--ink); background: rgba(10, 24, 44, 0.55); border: 1px solid rgba(159, 216, 255, 0.5); border-radius: 999px; cursor: pointer; }
+#viewBtn:hover { border-color: rgba(159, 216, 255, 0.7); }
+#viewBtn:focus-visible { outline: 2px solid #5FE1FF; outline-offset: 2px; }
+/* CW1 (Loy 2026-11-14): the info card is a floating pearl card - the lens is drawn in the WebGL frame (milky
+   see-through pearl, domed water rim, soft 3D depth, shadow below), the same look as the pearl cards of her portfolio;
+   dark blue text pairs with the pearl. It floats slowly; under reduced motion it stays still. */
+#card { box-sizing: border-box; top: 56px; right: 18px; width: min(380px, calc(100vw - 36px)); max-height: 72vh; padding: 22px 26px 22px; border-radius: 24px;
+  color: #0a2350; text-shadow: none; scrollbar-width: thin; scrollbar-color: rgba(10, 35, 80, 0.3) transparent; }
+#card .kind { color: #2a5b9a; font-weight: 600; }
+#card h2 { color: #0a2350; font-size: 18px; line-height: 1.22; padding-right: 26px; }
+#card .status { color: #2a5b9a; }
+#card p { color: #1f3c66; font-size: 13.5px; line-height: 1.55; }
+#card .links { color: #2a5b9a; line-height: 1.5; }
+#card a.open { color: #0c4aa6; border-bottom-color: rgba(12, 74, 166, 0.4); }
+#card a.open:hover { color: #0a6fd6; }
+#cardClose { top: 10px; right: 12px; width: 28px; height: 28px; border-radius: 50%; color: #1f3c66; line-height: 1; }
+#cardClose:hover { background: rgba(10, 35, 80, 0.08); }
+#cardClose:focus-visible { outline: 2px solid #0c4aa6; outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  #card:not([hidden]) { animation: cardIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both, cardFloat 7.5s ease-in-out 0.42s infinite; }
+}
+@keyframes cardIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cardFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }

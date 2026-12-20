@@ -1,0 +1,245 @@
+{
+  "about": "The home-page map of Loy's website (approved 2026-11-13): each bulb of the Connectome picture is a part of the site. Public text only. Links are site paths. Lists marked auto:… are filled when the page loads: projects from src/projects/archive-data.js, stories from src/publications/publications-data.js plus any newer story in her Medium feed (/api/medium), so adding a project or publishing a story updates the map with no second edit. CW2 (2026-12-04): every bulb's children are its tendrils (branches ending in tiny pulse nodes); credentials, portfolio and about lists come from src/credentials/credentials-data.js, src/portfolio/portfolio-data.js and src/about/about-data.js; core.children is CIPHER's own list (empty until chosen). CW2b: a bulb may carry label_at [dx, dy, align] (picture px from its centre) to set its name a little off the bulb, clear of its tendrils.",
+  "core": {
+    "title": "CIPHER",
+    "subtitle": "Security-first personal AI",
+    "text": "A security-first personal AI system I designed around persistent identity, human authority, and controlled autonomy. Prototype I, in active development.",
+    "link": "/project-cipher.html",
+    "children": [
+      {
+        "title": "My role",
+        "link": "/cipher.html#cs-role"
+      },
+      {
+        "title": "History",
+        "link": "/cipher.html#cs-history"
+      },
+      {
+        "title": "Capabilities",
+        "link": "/cipher.html#cs-caps"
+      },
+      {
+        "title": "Repairs and tests",
+        "link": "/cipher.html#cs-repairs"
+      },
+      {
+        "title": "News",
+        "link": "/cipher.html#cs-news"
+      }
+    ]
+  },
+  "bulbs": [
+    {
+      "slot": "top",
+      "title": "Academic Projects",
+      "kicker": "ACADEMIC",
+      "text": "My coursework projects: cybersecurity, and automation and control prototypes, each with its write-up.",
+      "link": "/projects.html#academic",
+      "children": "auto:academic",
+      "label_at": [
+        0,
+        -104,
+        "center"
+      ]
+    },
+    {
+      "slot": "upper_left",
+      "title": "Publications",
+      "kicker": "HUMAN EMPOWERMENT",
+      "text": "Stories on security, AI and the road into cybersecurity, to read in full here.",
+      "link": "/publications.html",
+      "children": "auto:publications"
+    },
+    {
+      "slot": "upper_right",
+      "title": "Credentials",
+      "kicker": "RESILIENCE",
+      "text": "My degree, certifications and badges.",
+      "link": "/credentials.html",
+      "children": "auto:credentials"
+    },
+    {
+      "slot": "base",
+      "title": "CIPHER, AI System",
+      "kicker": "FEATURED PROJECT",
+      "text": "CIPHER, the security-first personal AI. Seven main branches; each one is added and approved one at a time.",
+      "link": "/cipher.html",
+      "children": [
+        {
+          "title": "Concept & Design",
+          "link": "/cipher.html#br-concept-design"
+        },
+        {
+          "title": "Security First",
+          "link": "/cipher.html#br-security-first"
+        },
+        {
+          "title": "Governance",
+          "link": "/cipher.html#br-governance"
+        },
+        {
+          "title": "Intelligence & One Mind",
+          "link": "/cipher.html#br-intelligence-one-mind"
+        },
+        {
+          "title": "Embodiment & Interaction",
+          "link": "/cipher.html#br-embodiment-interaction"
+        },
+        {
+          "title": "Engineering & Evaluation",
+          "link": "/cipher.html#br-engineering-evaluation"
+        },
+        {
+          "title": "Knowledge & Evolution",
+          "link": "/cipher.html#br-knowledge-evolution"
+        }
+      ],
+      "label_at": [
+        74,
+        -16,
+        "left"
+      ],
+      "title_colour": "sapphire"
+    },
+    {
+      "slot": "left_1",
+      "title": "About",
+      "kicker": "WHO I AM",
+      "text": "Who I am, and how I found my way into cybersecurity.",
+      "link": "/about.html",
+      "children": "auto:about"
+    },
+    {
+      "slot": "left_2",
+      "title": "Contact",
+      "kicker": "SAY HELLO",
+      "text": "Thank you for visiting. Leave me a message.",
+      "link": "/contact.html",
+      "children": [
+        {
+          "title": "LinkedIn",
+          "link": "https://www.linkedin.com/in/mildred-owens/"
+        },
+        {
+          "title": "GitHub",
+          "link": "https://github.com/Cyber-Trails"
+        },
+        {
+          "title": "Academic projects on GitHub",
+          "link": "https://github.com/Cyber-Trails/Academic-Cybersecurity-and-Networking-Projects"
+        },
+        {
+          "title": "CIPHER evidence on GitHub",
+          "link": "https://github.com/Cyber-Trails/CIPHER-Engineering-Evidence"
+        },
+        {
+          "title": "Videos",
+          "link": "/videos.html"
+        },
+        {
+          "title": "Medium",
+          "link": "https://medium.com/@cybertrails"
+        }
+      ]
+    },
+    {
+      "slot": "left_3",
+      "title": "Resume",
+      "kicker": "RESUME",
+      "text": "My experience, skills, education and certifications.",
+      "link": "/resume.html",
+      "children": [
+        {
+          "title": "Core skills",
+          "link": "/resume.html"
+        },
+        {
+          "title": "Professional experience",
+          "link": "/resume.html"
+        },
+        {
+          "title": "Education",
+          "link": "/resume.html"
+        },
+        {
+          "title": "Certifications and training",
+          "link": "/resume.html"
+        }
+      ]
+    },
+    {
+      "slot": "right_1",
+      "title": "Personal Projects",
+      "kicker": "PERSONAL",
+      "text": "What I build on my own: CIPHER, this website, the Connectome, Ciphlet and my network fixes.",
+      "link": "/projects.html#personal",
+      "domain": "aqua",
+      "children": "auto:personal"
+    },
+    {
+      "slot": "right_2",
+      "title": "Fundamentals of Infrastructure Security",
+      "kicker": "FEATURED PROJECT",
+      "text": "SEC290: Fundamentals of Infrastructure Security.",
+      "link": "/project-sec290.html",
+      "domain": "lav"
+    },
+    {
+      "slot": "right_3",
+      "title": "Information System Security",
+      "kicker": "FEATURED PROJECT",
+      "text": "SEC285: Information System Security.",
+      "link": "/project-sec285.html",
+      "domain": "lav"
+    },
+    {
+      "slot": "left_5",
+      "title": "Portfolio",
+      "kicker": "",
+      "link": "/portfolio.html",
+      "text": "My work, in one place.",
+      "label_at": [
+        -34,
+        4,
+        "right"
+      ],
+      "children": [
+        {
+          "title": "Personal Projects",
+          "link": "/projects.html#personal",
+          "colour": "cyber"
+        },
+        {
+          "title": "Academic Projects",
+          "link": "/projects.html#academic",
+          "colour": "aqua"
+        },
+        {
+          "title": "Credentials",
+          "link": "/credentials.html",
+          "colour": "resil"
+        },
+        {
+          "title": "Resume",
+          "link": "/resume.html",
+          "colour": "sapphire"
+        },
+        {
+          "title": "About me",
+          "link": "/about.html",
+          "colour": "sapphire"
+        },
+        {
+          "title": "Publications",
+          "link": "/publications.html",
+          "colour": "empower"
+        },
+        {
+          "title": "GitHub",
+          "link": "https://github.com/Cyber-Trails",
+          "colour": "lav"
+        }
+      ]
+    }
+  ]
+}

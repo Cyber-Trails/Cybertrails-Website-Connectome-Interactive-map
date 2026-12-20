@@ -1,0 +1,101 @@
+/* Home-page frame for the OB13 Connectome (website, 2026-11-13). The engine and map.css are used unchanged;
+   this places its bar and hint around the home page, hides the documentation legend (the home map is her website),
+   and draws her pearl "water on water" card. */
+html, body { background: transparent; }
+#bar { top: 116px; left: 36px; }   /* below the bigger home-page logo (2026-11-14) */
+#mode { display: none; }
+#key { left: auto; right: 14px; bottom: 12px; text-align: right; max-width: 46%; }
+#key > div:not(.hint) { display: none; }
+/* the how-to line (Loy, 2026-11-14): cyan and larger, so visitors notice it */
+#key { font-size: 15px; top: 96px; bottom: auto; right: 28px; max-width: min(300px, 26vw); }   /* top right, clear of the tree and its base */
+#key .hint { opacity: 1; color: #5fe3ff; letter-spacing: .02em; line-height: 1.5;
+  text-shadow: 0 0 8px rgba(40, 200, 255, .55), 0 0 2px #000, 0 0 10px rgba(0, 0, 0, .9); }
+
+#pearl { position: fixed; left: 26px; top: 128px; width: min(410px, 46vw); max-height: calc(100vh - 170px); overflow: hidden; z-index: 20; isolation: isolate;
+  padding: 0; border-radius: 28px; color: #0a2350; text-shadow: none;
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(130% 90% at 28% -10%, rgba(255,255,255,.66), rgba(238,245,255,.44) 52%, rgba(206,226,252,.38));
+  -webkit-backdrop-filter: blur(16px) saturate(1.5) brightness(1.06); backdrop-filter: blur(16px) saturate(1.5) brightness(1.06);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.98), inset 0 0 0 1.5px rgba(255,255,255,.55),        /* bright meniscus on the top curve */
+    inset 18px 0 30px -22px rgba(110,190,255,.75), inset -18px 0 30px -22px rgba(110,190,255,.75),   /* thick rounded water edge */
+    inset 0 -14px 26px -12px rgba(40,160,255,.5), inset 0 14px 22px -16px rgba(255,255,255,.9),
+    0 34px 90px 12px rgba(1,14,52,.72), 0 10px 30px rgba(2,18,60,.45), 0 0 70px 6px rgba(40,120,255,.16);   /* sapphire shadow: it floats */
+  }
+/* 2026-12-19 (Loy: the light may pass, but must not flicker): the glass itself no longer scrolls and no longer blends; the passing light is a
+   plain layer that only slides (transform), clipped by the glass, over the whole panel; only the inner body scrolls */
+#pearl .body { position: relative; z-index: 1; padding: 26px 28px 24px; max-height: calc(100vh - 170px); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(40,100,180,.35) transparent; }
+#pearl::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 260%; border-radius: inherit; pointer-events: none; z-index: 0; will-change: transform;
+  background: linear-gradient(115deg, rgba(255,214,240,0) 28%, rgba(214,236,255,.34) 40%, rgba(255,240,214,.2) 48%, rgba(214,255,246,0) 60%);
+  animation: pearl-sheen 9s ease-in-out infinite alternate; }
+@keyframes pearl-sheen { from { transform: translate3d(-62%, 0, 0); } to { transform: translate3d(-4%, 0, 0); } }
+#pearl:hover.in { animation-play-state: paused; }
+#pearl.in { animation: pearl-in .62s cubic-bezier(.2,.9,.25,1.08) both, pearl-float 6s ease-in-out .62s infinite; }
+#pearl.out { animation: pearl-out .4s cubic-bezier(.5,0,.75,.2) both; }
+@keyframes pearl-in { from { opacity: 0; transform: scale(.06); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pearl-out { to { opacity: 0; transform: scale(.06); filter: blur(6px); } }
+@keyframes pearl-float { 50% { transform: translateY(-5px); } }
+#pearl .x { position: absolute; z-index: 2; top: 12px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer; font-size: 20px; line-height: 1;
+  color: #0a2350; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(10,40,100,.2); }
+#pearl .k { margin: 0; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: #1d4a85; font-weight: 700; }
+#pearl h2 { margin: 6px 0 10px; font: 400 30px/1.15 Georgia, "Times New Roman", serif; color: #0a2350; padding-right: 30px; }
+#pearl .t { margin: 0; color: #1f3c66; font-size: 16px; }
+#pearl .btn { display: inline-flex; gap: 8px; margin-top: 18px; padding: 11px 20px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14.5px;
+  background: linear-gradient(180deg, #3d95ff, #1667e6 55%, #0b4fc4); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 6px rgba(0,30,90,.35), 0 6px 18px rgba(16,90,220,.35); }
+#pearl .btn:hover { filter: brightness(1.08); }
+#pearl .kids { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(40,100,180,.2); display: flex; flex-direction: column; gap: 4px; }
+#pearl .kids:empty { display: none; }
+#pearl .kids a { display: block; padding: 7px 10px; border-radius: 10px; color: #062f6e; font-weight: 600; text-decoration: none; font-size: 15.5px; line-height: 1.35; }
+#pearl .kids a:hover, #pearl .kids a:focus-visible { background: rgba(255,255,255,.55); outline: none; }
+@media (prefers-reduced-motion: reduce) { #pearl.in, #pearl.out, #pearl::before { animation: none; } #pearl::before { transform: translate3d(-30%, 0, 0); } #pearl.out { opacity: 0; } }
+
+/* 2026-12-19 (Loy: "enlarge the tiny letters a little bit more"): the map's small names grow a little */
+html #labels .lbl.main b { font-size: 15px; } html #labels .lbl.main small { font-size: 11.5px; } html #labels .lbl.item { font-size: 12.5px; }
+/* phones: long names (Automation and Control Prototypes, Fundamentals of Infrastructure Security) wrap onto two lines so they stay clear of the core and of each other */
+@media (max-width: 700px) { html #labels .lbl.main { white-space: normal; width: max-content; max-width: 118px; line-height: 1.25; } html #labels .lbl.main b { font-size: 13px; } html #labels .lbl.main small { font-size: 10.5px; } }
+@media (max-width: 700px) { #pearl { left: 12px; right: 12px; width: auto; top: 150px; max-height: 58vh; } #pearl .body { max-height: 58vh; } }
+@media (max-width: 700px) { #key { display: none; } }   /* phone: the copyright line needs the room */
+
+/* the map guide (2026-11-14): a short pearl pop-up for first-time visitors, with cyan headings; it replaces the how-to line */
+#key { display: none !important; }
+#guide { position: fixed; z-index: 30; top: 96px; right: 28px; width: min(320px, 30vw); padding: 20px 22px 18px; border-radius: 22px;
+  color: #0a2350; text-shadow: none; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(130% 90% at 28% -10%, rgba(255,255,255,.7), rgba(238,245,255,.5) 52%, rgba(206,226,252,.42));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1.5px rgba(95,227,255,.6), 0 24px 60px 6px rgba(1,14,52,.7), 0 0 40px 4px rgba(60,200,255,.25);
+  opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .45s ease, transform .45s ease; }
+#guide.on { opacity: 1; transform: none; }
+#guide .gk { margin: 0 0 2px; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: #0b8fbf; font-weight: 600; }
+#guide h2 { margin: 0 0 10px; font: 600 20px/1.25 Georgia, "Times New Roman", serif; color: #0a2350; }
+#guide ul { margin: 0 0 14px; padding-left: 18px; }
+#guide li { margin: 3px 0; }
+#guide .go { all: unset; cursor: pointer; display: inline-block; padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: #fff;
+  background: linear-gradient(180deg, #2fd2ff, #0a7fd6); box-shadow: 0 6px 18px rgba(10,120,210,.45), inset 0 1px 0 rgba(255,255,255,.6); }
+#guide .go:focus-visible, #guideHelp:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#guideHelp { all: unset; cursor: pointer; position: fixed; z-index: 30; top: 96px; right: 28px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 17px/1 -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #5fe3ff;
+  background: rgba(8, 30, 60, .55); border: 1.5px solid rgba(95,227,255,.7); box-shadow: 0 0 14px rgba(60,200,255,.45); pointer-events: auto; }
+#guideHelp[hidden], #guide[hidden] { display: none; }
+@media (max-width: 700px) {
+  #guide { top: auto; bottom: 78px; left: 16px; right: 16px; width: auto; }
+  #guideHelp { top: auto; bottom: 78px; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #guide { transition: none; transform: none; } }
+
+/* computers (Mildred, 2026-12-14): the map controls stand in one column under the logo: the name with the ? beside it, then Free graph, then Reset */
+@media (min-width: 861px) {
+  #bar { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; column-gap: 10px; row-gap: 10px; }
+  #bar .dot { grid-column: 1; grid-row: 1; } #bar .name { grid-column: 2; grid-row: 1; }
+  #bar #guideHelp { grid-column: 3; grid-row: 1; position: static; width: 30px; height: 30px; font-size: 16px; margin-left: 2px; }
+  #bar #viewBtn, #bar #resetBtn { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
+}
+
+/* Mildred 2026-12-15: on phones the ? also stands right beside the map's name, in the bar (not at the bottom right) */
+@media (max-width: 860px) { #bar #guideHelp { position: static; flex: none; width: 30px; height: 30px; font-size: 16px; margin-left: 8px; align-self: center; } }
+
+/* 2026-12-20 (Loy): the switch is explained in plain sight, under the Interactive Graph button, so visitors know it is there */
+#viewHint { font-size: 12.5px; letter-spacing: .03em; line-height: 1.35; color: rgba(190,225,255,.78); max-width: 380px; }
+@media (min-width: 861px) { #bar #viewHint { grid-column: 1 / -1; justify-self: start; margin: -4px 0 0 2px; } }
+@media (max-width: 860px) { #bar { flex-wrap: wrap; row-gap: 6px; } #bar #viewHint { flex: 0 0 100%; max-width: none; margin: 0; } }
+@media (hover: none) { #viewHint .kbd { display: none; } }

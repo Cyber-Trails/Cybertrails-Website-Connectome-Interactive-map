@@ -1,0 +1,284 @@
+{
+ "mode": "public",
+ "size": [
+  1086,
+  1448
+ ],
+ "core": {
+  "x": 546,
+  "y": 423,
+  "r": 100,
+  "node": "part:I",
+  "label_at": [
+   -196,
+   -42,
+   "right"
+  ]
+ },
+ "bulbs": [
+  {
+   "slot": "top",
+   "x": 538,
+   "y": 79,
+   "r": 33,
+   "node": "part:III",
+   "domain": "cyber",
+   "home": {
+    "x": 183,
+    "y": -274
+   },
+   "tip_dir": -18,
+   "tint": "#F2D9A0",
+   "disc_from": "left_3"
+  },
+  {
+   "slot": "upper_left",
+   "x": 387,
+   "y": 171,
+   "r": 33,
+   "node": "dom:empower",
+   "domain": "empower",
+   "home": {
+    "x": -233,
+    "y": 233
+   },
+   "tint": "#35E0A6",
+   "tip_dir": 82,
+   "tip_spread": 1.9,
+   "disc_from": "left_3"
+  },
+  {
+   "slot": "upper_right",
+   "x": 695,
+   "y": 165,
+   "r": 33,
+   "node": "dom:resil",
+   "domain": "resil",
+   "home": {
+    "x": -267,
+    "y": -194
+   },
+   "tint": "#7CC8FF",
+   "tip_dir": 205,
+   "tip_spread": 1.9,
+   "disc_from": "left_3"
+  },
+  {
+   "slot": "left_1",
+   "x": 316,
+   "y": 295,
+   "r": 33,
+   "node": "part:IX",
+   "home": {
+    "x": -150,
+    "y": -294
+   }
+  },
+  {
+   "slot": "left_2",
+   "x": 282,
+   "y": 463,
+   "r": 33,
+   "node": "part:V",
+   "home": {
+    "x": -314,
+    "y": 102
+   },
+   "tip_dir": 150,
+   "tip_spread": 1.3
+  },
+  {
+   "slot": "left_3",
+   "x": 326,
+   "y": 590,
+   "r": 33,
+   "node": "part:IV",
+   "home": {
+    "x": -326,
+    "y": -52
+   },
+   "tip_dir": 180
+  },
+  {
+   "slot": "right_1",
+   "x": 778,
+   "y": 303,
+   "r": 33,
+   "node": "part:VI",
+   "home": {
+    "x": 233,
+    "y": 233
+   }
+  },
+  {
+   "slot": "right_2",
+   "x": 787,
+   "y": 467,
+   "r": 33,
+   "node": "part:VII",
+   "home": {
+    "x": 305,
+    "y": -126
+   },
+   "tint": "#B9A7F2",
+   "disc_from": "left_3"
+  },
+  {
+   "slot": "right_3",
+   "x": 726,
+   "y": 605,
+   "r": 33,
+   "node": "part:X",
+   "cool_warm_tint": true,
+   "home": {
+    "x": 324,
+    "y": 64
+   },
+   "tint": "#B9A7F2",
+   "disc_from": "left_3"
+  },
+  {
+   "slot": "left_5",
+   "x": 240,
+   "y": 868,
+   "r": 33,
+   "node": "part:XI",
+   "new": true,
+   "disc_from": "left_3",
+   "home": {
+    "x": 0,
+    "y": -330
+   }
+  },
+  {
+   "slot": "base",
+   "x": 561,
+   "y": 942,
+   "r": 22,
+   "node": "part:II",
+   "gold": true,
+   "keep_size": true,
+   "label_at": [
+    56,
+    -2,
+    "left"
+   ]
+  }
+ ],
+ "colours": {
+  "gold": "#EAB308",
+  "cyber": "#F2E3BE",
+  "empower": "#10B981",
+  "resil": "#7CC8FF",
+  "sapphire": "#3B82F6",
+  "hairline": "#9FD8FF",
+  "amber": "#FF6A12",
+  "severe": "#FF3A1A",
+  "lav": "#B9A7F2",
+  "aqua": "#3FD0C9"
+ },
+ "small_scale": 0.6,
+ "domain_words": {
+  "cyber": "Cybersecurity",
+  "empower": "Human empowerment",
+  "resil": "Resilience"
+ },
+ "health": {
+  "stale_after_s": 900
+ },
+ "map": {
+  "free_gold_gap_px": 300,
+  "crown_hairlines": 14,
+  "open_zoom": 2.2,
+  "child_radius": [
+   70,
+   150
+  ]
+ },
+ "website_bulbs": [
+  {
+   "slot": "core",
+   "items": [
+    "part-1"
+   ]
+  },
+  {
+   "slot": "top",
+   "items": [
+    "part-3"
+   ],
+   "title": "Cybersecurity",
+   "kicker": "DOMAIN \u00b7 LEARNING"
+  },
+  {
+   "slot": "upper_left",
+   "items": [],
+   "title": "Human empowerment",
+   "kicker": "DOMAIN",
+   "text": "One of CIPHER's three capability domains: human empowerment."
+  },
+  {
+   "slot": "upper_right",
+   "items": [],
+   "title": "Resilience",
+   "kicker": "DOMAIN",
+   "text": "One of CIPHER's three capability domains: resilience."
+  },
+  {
+   "slot": "base",
+   "items": [
+    "part-2"
+   ],
+   "kicker": "SECURITY FIRST"
+  },
+  {
+   "slot": "left_1",
+   "items": [
+    "part-10"
+   ]
+  },
+  {
+   "slot": "left_2",
+   "items": [
+    "part-6"
+   ]
+  },
+  {
+   "slot": "left_3",
+   "items": [
+    "part-5"
+   ]
+  },
+  {
+   "slot": "left_4",
+   "items": [
+    "part-appendices"
+   ]
+  },
+  {
+   "slot": "right_1",
+   "items": [
+    "part-4"
+   ]
+  },
+  {
+   "slot": "right_2",
+   "items": [
+    "part-7"
+   ]
+  },
+  {
+   "slot": "right_3",
+   "items": [
+    "part-11"
+   ]
+  },
+  {
+   "slot": "right_4",
+   "items": [
+    "part-8",
+    "part-9"
+   ]
+  }
+ ]
+}
