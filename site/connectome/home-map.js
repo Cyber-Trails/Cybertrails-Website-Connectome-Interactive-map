@@ -28,7 +28,7 @@
     const bulbs = (lay.bulbs || []).map((b) => Object.assign({}, b, { node: slotNode[b.slot] }, lab[b.slot] ? { label_at: lab[b.slot] } : {})).filter((b) => b.node);
     // the three colour domains of the picture keep their colour, but are named after her pages
     const words = {}; (M.bulbs || []).forEach((b) => { const d = { top: 'cyber', upper_left: 'empower', upper_right: 'resil' }[b.slot]; if (d) words[d] = b.title; });
-    return Object.assign({}, lay, { core, bulbs, nodes, links, domain_words: Object.assign({}, lay.domain_words, words), mode: 'public', health_feed: false, meta: { label: '' } });
+    return Object.assign({}, lay, { core, bulbs, nodes, links, domain_words: Object.assign({}, lay.domain_words, words), health_feed: false, meta: { label: '' } });
   }
 
   // ---- the pearl card -------------------------------------------------------------------------------------------

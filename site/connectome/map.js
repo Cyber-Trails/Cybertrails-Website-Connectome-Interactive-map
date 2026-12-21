@@ -240,14 +240,11 @@
     });
     const C = D.colours;
     $('domKey').innerHTML = Object.entries(D.domain_words).map(([k, w]) => `<i class="sw" style="color:${C[k]}"></i>${w}`).join('') +
-      `<i class="sw" style="color:${C.gold}"></i>Security First` +
-      (D.mode === 'private' && C.secret ? `<i class="sw" style="color:${C.secret}"></i>private` : '');
-    $('mode').textContent = D.mode === 'private' ? 'PRIVATE' : 'PUBLIC';
+      `<i class="sw" style="color:${C.gold}"></i>Security First`;
   }
   const bulbR = (b) => (b.slot === 'core' ? b.r : (b.keep_size || b.gold ? b.r : b.r * (D.small_scale || 0.6)));
   function colourOf(id) {
     const n = N[id] || {}, C = D.colours;
-    if (D.mode === 'private' && n.secret && C.secret) return C.secret;
     const ob = BULB[id] || BULB[OWNER[id]];                // Security First: the gold base bulb, its roots and controls
     if ((ob && ob.gold) || ['control', 'requirement', 'bundle'].includes(n.type) || n.role === 'security') return C.gold;
     const d = n.domain || (N[OWNER[id]] || {}).domain;
@@ -803,7 +800,7 @@
       uniforms: { tBase: { value: baseRT.texture }, tOver: { value: null }, uRes: { value: new THREE.Vector2() }, uCore: { value: new THREE.Vector3() },
         uN: { value: 0 }, uL: { value: Array.from({ length: MAXL }, () => new THREE.Vector4()) }, uLC: { value: Array.from({ length: MAXL }, () => new THREE.Vector4()) },
         uCard: { value: new THREE.Vector4() }, uCardOn: { value: 0 }, uDim: { value: 0 }, uLight: { value: new THREE.Vector2(-0.5, 0.7) },
-        uT: { value: 0 }, uSwell: { value: 1 }, uSoma: { value: 0 }, uHalo2: { value: 0 }, uFrost: { value: 1 }, uNoViolet: { value: D.mode === 'public' ? 1 : 0 }, uFree: { value: 0 },
+        uT: { value: 0 }, uSwell: { value: 1 }, uSoma: { value: 0 }, uHalo2: { value: 0 }, uFrost: { value: 1 }, uNoViolet: { value: 1 }, uFree: { value: 0 },
         // CW1: the core sprite (her exact drawn core, cut from the picture and moved), and the pearl card
         tPic: { value: baseTex }, uLod: baseMat.uniforms.uLod, uMoved: { value: new THREE.Vector3() }, uAway: { value: 0 }, uSD: { value: 1 },
         uPicC: { value: new THREE.Vector2(D.core.x, D.core.y) }, uSz: { value: new THREE.Vector2(D.size[0], D.size[1]) },
@@ -2328,7 +2325,7 @@
       const el = label(b.node, 'main');   // CW1: every part stays lit, whatever is open
       const pri = b.node === ST.sel ? 0 : b.node === ST.hover ? 1 : b.slot === 'core' ? 2 : (KIDS[b.node] || []).length ? 3 : 4;
       if (b.slot === 'core') {
-        if (D.mode === 'public') { el.style.display = 'none'; return; }   // 2026-12-19 (Loy): no name beside the main orb on the home page
+        { el.style.display = 'none'; return; }   // 2026-12-19 (Loy): no name beside the main orb on the home page
         const la = D.core.label_at, [lx, ly] = la ? toScreen(sm.x + la[0], sm.y + la[1], 0) : [cx, cy + cr + 24];
         mains.push({ id: b.node, el, pri, colour: '#EAF6FF', html: '<b>CIPHER</b><small>' + esc(D.core.subtitle || 'Part I · Identity and mission') + '</small>',
           spots: [[lx, ly, la ? la[2] : 'center'], [cx, cy + cr + 24, 'center'], [cx, cy - cr - 24, 'center']] });
@@ -2449,7 +2446,7 @@
     $('cTitle').textContent = n.type === 'part' ? n.title.replace(/^PART ([IVX]+)\.\s*/, 'Part $1 · ') : shortTitle(n);
     const rk = id in BULB || n.type === 'chapter' ? aggRing(id, 0) : ringKind(n);
     $('cStatus').textContent = (n.status ? n.status + ' · ' : '') + ['status not recorded', 'verified live', 'built / held', 'planned'][rk];
-    $('cText').textContent = (D.mode === 'private' ? (n.summary || n.public) : n.public) || '';
+    $('cText').textContent = n.public || '';
     const kids = (KIDS[id] || []).length, xl = XL[id] || {};
     const links = id in BULB ? Object.values(xl).reduce((s, c) => s + c, 0)
       : (LINKS[id] || []).filter(([o, k]) => !TREE_KINDS.has(k) && OWNER[o] && OWNER[o] !== OWNER[id]).length;
@@ -2658,7 +2655,7 @@
       return { x0, y0, x1, y1, W: ST.W, H: ST.H, idle: !!SIM.idle }; },
     fps: () => { const f = ST.fps; return f.length > 1 ? (f.length - 1) / ((f[f.length - 1] - f[0]) / 1000) : 0; },
     state: () => ({ ready: ST.ready, s: ST.s, fit: ST.fit, ox: ST.ox, oy: ST.oy, open: [...ST.open.keys()], sel: ST.sel, health: ST.health,
-      mode: D && D.mode, W: ST.W, H: ST.H, low: ST.low, lean: [ST.lx, ST.ly],
+      W: ST.W, H: ST.H, low: ST.low, lean: [ST.lx, ST.ly],
       boxes: [...document.querySelectorAll('#labels .lbl.main')].map((el) => { const r = el.getBoundingClientRect(); return { txt: el.textContent, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), a: el.style.opacity, main: true }; }) }),
     pos: (id) => P(id) && toScreen(P(id).x, P(id).y, P(id).z || 0), kids: (id) => (KIDS[id] || []).slice(),
     drawn: (id) => V(id) && toScreen(V(id).x, V(id).y, V(id).z || 0), sway: () => swayAmp(),   // CW1
