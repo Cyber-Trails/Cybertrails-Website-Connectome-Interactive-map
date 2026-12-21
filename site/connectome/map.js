@@ -2247,7 +2247,7 @@
     u.uHome.value = LIVE3 ? 0 : coreHome() === 'B' ? Math.max(0, 1 - LV.uLvK.value) : 0;   // CW2c: CIPHER moved leaves empty sky
     u.uLight.value.set(-0.5 + ST.lx * 0.6 * mvLevel(), 0.7 - ST.ly * 0.6 * mvLevel());
     u.uT.value = t;
-    { const pk = RM ? 0 : mvLevel();                               // 2026-12-20: CIPHER's orb rhythm: swell 5.2 s, halo 2.6 s, centre light about 2.1 s
+    { const pk = RM ? 0 : mvLevel();                               // the core breathes slowly; its halo and centre light pulse gently (all still for reduced motion)
       u.uSwell.value = 1 + 0.04 * pk * (1 - Math.cos(t * 2 * Math.PI / 5.2)) / 2;
       u.uSoma.value = pk * (Math.sin(t * 3.0) + 1) / 2;
       u.uHalo2.value = pk * (0.02 + 0.98 * (Math.sin(t * 2 * Math.PI / 2.6) + 1) / 2); }
